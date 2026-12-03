@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HIMATKN — Frontend
 
-## Getting Started
+Next.js 16 (App Router) + React 19 + Tailwind CSS v4. Cara menjalankan seluruh proyek ada di [README utama](../README.md).
 
-First, run the development server:
+## Menjalankan
 
-```bash
+```powershell
+npm install
+Set-Content .env.local "NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1"
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Server pengembangan di `http://localhost:3000` |
+| `npm run build` | Build production (jalankan sebelum PR) |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Cek tipe TypeScript |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Satu-satunya environment variable: `NEXT_PUBLIC_API_URL`, alamat backend sampai `/api/v1`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Struktur
 
-## Learn More
+```
+app/
+  (public)/        halaman publik: beranda, program, publikasi, struktur, dokumen
+  (private)/       login dan panel admin (/admin/...)
+features/          kode per domain: news, programs, organization, accounts, activity, settings, ...
+components/
+  ui/              komponen dasar (Button, SelectMenu, FormField, ...)
+  admin/shell/     sidebar, topbar, daftar menu admin
+  admin/shared/    komponen admin bersama (PageHead, Card, DataTable, ListControls, dialog, toast)
+  public/          komponen publik bersama (header, footer, gambar, pencarian)
+lib/               klien API, format tanggal, Markdown, utilitas
+public/            aset statis (termasuk file verifikasi Google, jangan dihapus)
+```
 
-To learn more about Next.js, take a look at the following resources:
+Rincian lengkap: [`STRUCTURE.md`](STRUCTURE.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Konvensi
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Styling:** hanya utility Tailwind v4. `app/globals.css` hanya berisi token warna/font (`@theme`) dan gaya dasar.
+- **Data publik** diambil di server (`features/*/public-api.ts`); **data admin** diambil di browser lewat `lib/api/client.ts` (cookie sesi + token CSRF otomatis).
+- **Izin:** bungkus halaman admin dengan `RequirePermission`, sembunyikan tombol dengan `Can`. Menu baru di sidebar harus didaftarkan di `implementedAdminRoutes` (`components/admin/shell/admin-navigation.tsx`).
+- **Daftar admin:** tabel di desktop, `MobileList`/`MobileRow` di ponsel; hapus data ada di "Zona berbahaya" dalam form.
+- **Dropdown:** selalu `SelectMenu` (`size="md"` di form, `SelectSm` untuk filter).
+- Tampilan mengikuti prototipe di `../Design/` (publik) dan `../Design/admin/` (admin).
