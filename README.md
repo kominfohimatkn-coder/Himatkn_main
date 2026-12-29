@@ -1,4 +1,4 @@
-# HIMATKN — Website Himpunan Mahasiswa Teknik Nuklir
+# HIMATKN, Website Himpunan Mahasiswa Teknik Nuklir
 
 Kode sumber situs [www.himatknuklir.web.id](https://www.himatknuklir.web.id): halaman publik untuk profil himpunan, program kerja, publikasi, dan struktur kepengurusan, ditambah panel admin untuk mengelola semua isinya.
 
